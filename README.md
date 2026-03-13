@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
-![Machine Learning](https://img.shields.io/badge/ML-Sentiment%20Analysis-orange)
+![Deep Learning](https://img.shields.io/badge/DL-Sentiment%20Analysis-orange)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
 
 ---
@@ -198,3 +198,4 @@ Pranav Dinesh Gupta
 # ⭐ If you found this project useful
 
 Please ⭐ the repository.
+
