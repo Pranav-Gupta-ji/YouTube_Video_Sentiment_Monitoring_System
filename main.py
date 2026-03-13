@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, field_validator
 from googleapiclient.discovery import build
 from keras.preprocessing.sequence import pad_sequences
 from config import DATABASE_NAME, API_KEY
-
+from huggingface_hub import hf_hub_download
 # ----------------------------------------
 # LOGGING SETUP
 # ----------------------------------------
@@ -32,10 +32,19 @@ logger.info("Application starting...")
 # ----------------------------------------
 # LOAD MODEL AND TOKENIZER
 # ----------------------------------------
+model_path = hf_hub_download(
+    repo_id="Pranav-Guptaji/Sentiment_Analysis_model",
+    filename="best_model.keras"
+)
 
+tokenizer_path = hf_hub_download(
+    repo_id="Pranav-Guptaji/Sentiment_Analysis_model",
+    filename="tokenizer.joblib"
+)
 try:
-    model = tf.keras.models.load_model("model/best_model.keras", compile=False)
-    tokenizer = joblib.load("model/tokenizer.joblib")
+
+    model = tf.keras.models.load_model(model_path, compile=False)
+    tokenizer = joblib.load(tokenizer_path)
     max_len = 153
     logger.info("Model and tokenizer loaded successfully")
 
