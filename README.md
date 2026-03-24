@@ -5,7 +5,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
 ![Deep Learning](https://img.shields.io/badge/DL-Sentiment%20Analysis-orange)
 ![Database](https://img.shields.io/badge/Database-SQLite-lightgrey)
-
+![Dockerized](https://img.shields.io/badge/Docker-Ready-blue)
 ---
 
 # 🚀 Project Overview
@@ -175,7 +175,47 @@ http://127.0.0.1:8000/docs
 ```bash
 streamlit run streamlit_app.py
 ```
+---
+## 🚀 Dockerized Deployment
 
+This project is fully containerized using Docker.
+
+### 🔗 Docker Hub Images
+- API: https://hub.docker.com/r/pranavguptaji/prsystem-api
+- Streamlit UI: https://hub.docker.com/r/pranavguptaji/prsystem-streamlit
+
+### ▶️ Run using Docker Compose
+
+```bash
+docker-compose up
+```
+### 🐳 Pull Images Directly
+```bash
+docker pull pranavguptaji/prsystem-api:completed
+docker pull pranavguptaji/prsystem-streamlit:completed
+```
+
+---
+
+# ⭐ 4. Add docker-compose (SUPER IMPORTANT)
+
+Update your repo with this:
+
+```yaml id="ehvmvs"
+services:
+
+  api:
+    image: pranavguptaji/prsystem-api:completed
+    ports:
+      - "8000:8000"
+
+  streamlit:
+    image: pranavguptaji/prsystem-streamlit:completed
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+```
 ---
 
 # 🔮 Future Improvements
